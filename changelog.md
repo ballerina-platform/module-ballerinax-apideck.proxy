@@ -7,6 +7,40 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Breaking:** the client's own `ApiKeysConfig` parameter is removed. `Authorization` is now
+  supplied as `ConnectionConfig.auth`, a standard `http:BearerTokenConfig`, so `init()` takes a
+  single `ConnectionConfig config` argument. The application ID is no longer part of the client
+  configuration; pass it per call as the `x-apideck-app-id` header in the `headers` map, alongside
+  the other `x-apideck-*` headers.
+- Taken together, a 2.0.0 `proxyGet` call migrates to 3.0.0 as follows:
+
+    ```ballerina
+    // 2.0.0
+    proxy:Client apideck = check new ({authorization: apiKey, xApideckAppId: appId});
+    http:Response response = check apideck->proxyGet({
+        "x-apideck-consumer-id": consumerId,
+        "x-apideck-service-id": serviceId,
+        "x-apideck-downstream-url": downstreamUrl
+    });
+    json companies = check response.getJsonPayload();
+    ```
+
+    ```ballerina
+    // 3.0.0
+    proxy:Client apideck = check new ({auth: {token: apiKey}});
+    http:Response response = check apideck->proxyGet({
+        "x-apideck-app-id": appId,
+        "x-apideck-consumer-id": consumerId,
+        "x-apideck-service-id": serviceId,
+        "x-apideck-downstream-url": downstreamUrl
+    });
+    json companies = check response.getJsonPayload();
+    ```
+
+## [2.0.0] - 2026-11-20
+
 ### Added
 
 - `proxyOptions`, which forwards a downstream `OPTIONS` request.

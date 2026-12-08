@@ -26,12 +26,13 @@ final string consumerId = isLiveServer ? os:getEnv("APIDECK_CONSUMER_ID") : "tes
 final string downstreamUrl = isLiveServer ? os:getEnv("APIDECK_DOWNSTREAM_URL") : "https://api.example-crm.test/companies";
 
 final map<string|string[]> proxyHeaders = {
+    "x-apideck-app-id": appId,
     "x-apideck-service-id": "pipedrive",
     "x-apideck-consumer-id": consumerId,
     "x-apideck-downstream-url": downstreamUrl
 };
 
-final Client apideck = check new ({authorization: apiKey, xApideckAppId: appId}, {httpVersion: http:HTTP_1_1}, serviceUrl);
+final Client apideck = check new ({auth: {token: apiKey}, httpVersion: http:HTTP_1_1}, serviceUrl);
 
 @test:Config {groups: ["live_tests", "mock_tests"]}
 function testProxyGet() returns error? {

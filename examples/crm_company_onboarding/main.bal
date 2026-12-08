@@ -14,9 +14,10 @@ configurable string companyWebsite = ?;
 configurable boolean createCompany = false;
 
 public function main() returns error? {
-    proxy:Client apideck = check new ({authorization: apiKey, xApideckAppId: appId});
+    proxy:Client apideck = check new ({auth: {token: apiKey}});
 
     map<string|string[]> headers = {
+        "x-apideck-app-id": appId,
         "x-apideck-consumer-id": consumerId,
         "x-apideck-service-id": serviceId,
         "x-apideck-downstream-url": companiesUrl

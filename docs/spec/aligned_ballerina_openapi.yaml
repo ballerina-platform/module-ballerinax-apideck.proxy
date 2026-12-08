@@ -23,7 +23,6 @@ servers:
   description: Production server
 security:
 - apiKey: []
-  applicationId: []
 tags:
 - name: Execute
   description: Execute enables pass-through requests to downstream APIs with automatic authentication
@@ -40,9 +39,9 @@ paths:
 
         **Note**: Vault will proxy all data to the downstream URL and method/verb in the headers.
 
-        Send the `x-apideck-consumer-id`, `x-apideck-downstream-url` and, where needed, `x-apideck-service-id`,
-        `x-apideck-unified-api`, `x-apideck-downstream-authorization`, `x-apideck-timeout` and `x-apideck-follow-redirects`
-        headers through the `headers` map.
+        Send the `x-apideck-app-id`, `x-apideck-consumer-id`, `x-apideck-downstream-url` and, where needed,
+        `x-apideck-service-id`, `x-apideck-unified-api`, `x-apideck-downstream-authorization`, `x-apideck-timeout`
+        and `x-apideck-follow-redirects` headers through the `headers` map.
 
         '
       operationId: proxyGet
@@ -55,7 +54,6 @@ paths:
           $ref: '#/components/responses/ProxyError'
       security:
       - apiKey: []
-        applicationId: []
       x-apideck-api: proxy
     put:
       tags:
@@ -67,9 +65,9 @@ paths:
 
         **Note**: Vault will proxy all data to the downstream URL and method/verb in the headers.
 
-        Send the `x-apideck-consumer-id`, `x-apideck-downstream-url` and, where needed, `x-apideck-service-id`,
-        `x-apideck-unified-api`, `x-apideck-downstream-authorization`, `x-apideck-timeout` and `x-apideck-follow-redirects`
-        headers through the `headers` map.
+        Send the `x-apideck-app-id`, `x-apideck-consumer-id`, `x-apideck-downstream-url` and, where needed,
+        `x-apideck-service-id`, `x-apideck-unified-api`, `x-apideck-downstream-authorization`, `x-apideck-timeout`
+        and `x-apideck-follow-redirects` headers through the `headers` map.
 
         '
       operationId: proxyPut
@@ -90,7 +88,6 @@ paths:
           $ref: '#/components/responses/ProxyError'
       security:
       - apiKey: []
-        applicationId: []
       x-apideck-api: proxy
     post:
       tags:
@@ -102,9 +99,9 @@ paths:
 
         **Note**: Vault will proxy all data to the downstream URL and method/verb in the headers.
 
-        Send the `x-apideck-consumer-id`, `x-apideck-downstream-url` and, where needed, `x-apideck-service-id`,
-        `x-apideck-unified-api`, `x-apideck-downstream-authorization`, `x-apideck-timeout` and `x-apideck-follow-redirects`
-        headers through the `headers` map.
+        Send the `x-apideck-app-id`, `x-apideck-consumer-id`, `x-apideck-downstream-url` and, where needed,
+        `x-apideck-service-id`, `x-apideck-unified-api`, `x-apideck-downstream-authorization`, `x-apideck-timeout`
+        and `x-apideck-follow-redirects` headers through the `headers` map.
 
         '
       operationId: proxyPost
@@ -125,7 +122,6 @@ paths:
           $ref: '#/components/responses/ProxyError'
       security:
       - apiKey: []
-        applicationId: []
       x-apideck-api: proxy
     delete:
       tags:
@@ -137,9 +133,9 @@ paths:
 
         **Note**: Vault will proxy all data to the downstream URL and method/verb in the headers.
 
-        Send the `x-apideck-consumer-id`, `x-apideck-downstream-url` and, where needed, `x-apideck-service-id`,
-        `x-apideck-unified-api`, `x-apideck-downstream-authorization`, `x-apideck-timeout` and `x-apideck-follow-redirects`
-        headers through the `headers` map.
+        Send the `x-apideck-app-id`, `x-apideck-consumer-id`, `x-apideck-downstream-url` and, where needed,
+        `x-apideck-service-id`, `x-apideck-unified-api`, `x-apideck-downstream-authorization`, `x-apideck-timeout`
+        and `x-apideck-follow-redirects` headers through the `headers` map.
 
         '
       operationId: proxyDelete
@@ -152,7 +148,6 @@ paths:
           $ref: '#/components/responses/ProxyError'
       security:
       - apiKey: []
-        applicationId: []
       x-apideck-api: proxy
     options:
       tags:
@@ -164,9 +159,9 @@ paths:
 
         **Note**: Vault will proxy all data to the downstream URL and method/verb in the headers.
 
-        Send the `x-apideck-consumer-id`, `x-apideck-downstream-url` and, where needed, `x-apideck-service-id`,
-        `x-apideck-unified-api`, `x-apideck-downstream-authorization`, `x-apideck-timeout` and `x-apideck-follow-redirects`
-        headers through the `headers` map.
+        Send the `x-apideck-app-id`, `x-apideck-consumer-id`, `x-apideck-downstream-url` and, where needed,
+        `x-apideck-service-id`, `x-apideck-unified-api`, `x-apideck-downstream-authorization`, `x-apideck-timeout`
+        and `x-apideck-follow-redirects` headers through the `headers` map.
 
         '
       operationId: proxyOptions
@@ -179,7 +174,6 @@ paths:
           $ref: '#/components/responses/ProxyError'
       security:
       - apiKey: []
-        applicationId: []
       x-apideck-api: proxy
     patch:
       tags:
@@ -191,9 +185,9 @@ paths:
 
         **Note**: Vault will proxy all data to the downstream URL and method/verb in the headers.
 
-        Send the `x-apideck-consumer-id`, `x-apideck-downstream-url` and, where needed, `x-apideck-service-id`,
-        `x-apideck-unified-api`, `x-apideck-downstream-authorization`, `x-apideck-timeout` and `x-apideck-follow-redirects`
-        headers through the `headers` map.
+        Send the `x-apideck-app-id`, `x-apideck-consumer-id`, `x-apideck-downstream-url` and, where needed,
+        `x-apideck-service-id`, `x-apideck-unified-api`, `x-apideck-downstream-authorization`, `x-apideck-timeout`
+        and `x-apideck-follow-redirects` headers through the `headers` map.
 
         '
       operationId: proxyPatch
@@ -214,7 +208,6 @@ paths:
           $ref: '#/components/responses/ProxyError'
       security:
       - apiKey: []
-        applicationId: []
       x-apideck-api: proxy
 components:
   schemas:
@@ -502,7 +495,7 @@ components:
         default: false
   securitySchemes:
     apiKey:
-      type: apiKey
+      type: http
       description: 'To access our API, you need to sign up and obtain your unique API key. Each Unify
         application is assigned a single API key. You can locate your API key in the Configuration Settings
         section of your Apideck application. Additionally, your application’s application_id is available
@@ -531,12 +524,4 @@ components:
         Go to Unify to grab your API KEY https://app.apideck.com/unify/api-keys
 
         '
-      name: Authorization
-      in: header
-      x-ballerina-name: authorization
-    applicationId:
-      type: apiKey
-      description: The ID of your Unify application
-      name: x-apideck-app-id
-      in: header
-      x-ballerina-name: xApideckAppId
+      scheme: bearer
