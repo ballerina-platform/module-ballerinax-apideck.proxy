@@ -5,5 +5,15 @@
     "ProxyRequestBodyAnyOf1": "ProxyRequestObject",
     "ProxyRequestBodyProxyRequestBodyAnyOf12": "ProxyRequestString",
     "ProxyRequestBodyProxyRequestBodyProxyRequestBodyAnyOf123": "ProxyRequestObjectArray"
+  },
+  "operationIds": {
+    "/proxy": {
+      "get": "proxyGet",
+      "post": "proxyPost",
+      "put": "proxyPut",
+      "delete": "proxyDelete",
+      "patch": "proxyPatch",
+      "options": "proxyOptions"
+    }
   }
 }

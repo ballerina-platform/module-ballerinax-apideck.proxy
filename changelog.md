@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Breaking:** the client's own `ApiKeysConfig` parameter is removed. `Authorization` is now
+  supplied as `ConnectionConfig.auth`, a standard `http:BearerTokenConfig`, so `init()` takes a
+  single `ConnectionConfig config` argument. The application ID is no longer part of the client
+  configuration; pass it per call as the `x-apideck-app-id` header in the `headers` map, alongside
+  the other `x-apideck-*` headers.
+
+## [2.0.0] - 2026-11-20
+
 ### Added
 
 - `proxyOptions`, which forwards a downstream `OPTIONS` request.
@@ -30,9 +40,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Breaking:** the proxy headers are no longer positional parameters. Each method takes a
   `map<string|string[]> headers` argument, and the headers are passed by their wire names, such as
   `x-apideck-consumer-id`, `x-apideck-service-id` and `x-apideck-downstream-url`.
-- **Breaking:** the application ID moves into the client configuration. `ApiKeysConfig` gains a
-  required `xApideckAppId` field, and the client sends it as the `x-apideck-app-id` header on every
-  request.
 - **Breaking:** every method returns `http:Response|error` (was `json|error`), so callers can read
   the downstream status code, headers and body. Downstream responses that are not JSON objects,
   such as XML, plain text, CSV, binary content or an empty body, no longer fail data binding.
@@ -48,8 +55,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
     ```ballerina
     // 2.0.0
-    proxy:Client apideck = check new ({authorization: apiKey, xApideckAppId: appId});
+    proxy:Client apideck = check new ({auth: {token: apiKey}});
     http:Response response = check apideck->proxyGet({
+        "x-apideck-app-id": appId,
         "x-apideck-consumer-id": consumerId,
         "x-apideck-service-id": serviceId,
         "x-apideck-downstream-url": downstreamUrl

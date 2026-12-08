@@ -6,9 +6,9 @@
 
 ## Overview
 
-[Apideck](https://www.apideck.com/) provides Unify, a platform of unified APIs that lets applications integrate with many third-party SaaS services through one interface. The Proxy API is the pass-through part of Unify: it forwards a request to a downstream service and injects the credentials stored for that consumer in Apideck Vault, so you get an extra security layer and request logging without relying on Unify's data normalization.
+[Apideck](https://www.apideck.com/) provides Unify, unified APIs for third-party SaaS services. The Proxy API is Unify's pass-through layer: it forwards a request to a downstream service and injects the stored consumer credentials from Apideck Vault, adding a security layer and logging.
 
-This connector supports version 10.62.0 of the Apideck Proxy API. It lets Ballerina applications send GET, POST, PUT, PATCH, DELETE and OPTIONS requests to any downstream URL through Apideck, with the downstream URL, consumer and service passed as request headers.
+This connector sends GET, POST, PUT, PATCH, DELETE and OPTIONS requests to a downstream URL through Apideck, with the URL, consumer and service passed as request headers.
 
 ## Setup guide
 
@@ -55,7 +55,7 @@ serviceId = "<Service ID>"
 downstreamUrl = "<Downstream URL>"
 ```
 
-2. Create a `proxy:ApiKeysConfig` with the API key and application ID, and initialize the connector with it.
+2. Initialize the connector with the API key as a bearer token.
 
 ```ballerina
 configurable string apiKey = ?;
@@ -65,8 +65,7 @@ configurable string serviceId = ?;
 configurable string downstreamUrl = ?;
 
 final proxy:Client apideck = check new ({
-    authorization: apiKey,
-    xApideckAppId: appId
+    auth: {token: apiKey}
 });
 ```
 
@@ -79,6 +78,7 @@ Now, utilize the available connector operations.
 ```ballerina
 public function main() returns error? {
     http:Response _ = check apideck->proxyGet({
+        "x-apideck-app-id": appId,
         "x-apideck-consumer-id": consumerId,
         "x-apideck-service-id": serviceId,
         "x-apideck-downstream-url": downstreamUrl

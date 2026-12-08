@@ -32,32 +32,11 @@ public type ProxyRequestObject record {
 # Plain string forwarded as the request body
 public type ProxyRequestString string;
 
-# Provides API key configurations needed when communicating with a remote HTTP endpoint.
-public type ApiKeysConfig record {|
-    # To access our API, you need to sign up and obtain your unique API key. Each Unify application is assigned a single API key. You can locate your API key in the Configuration Settings section of your Apideck application. Additionally, your application’s application_id is available on the same page.
-    # 
-    # Authenticate your API requests by including your test or live secret API key in the request header.
-    # 
-    # - Bearer authorization header: `Authorization: Bearer "YOUR_API_KEY_HERE"`
-    # - Application id header: `x-apideck-app-id: "YOUR_APP_ID_HERE"`
-    # 
-    # You should use the public keys on the SDKs and the secret keys to authenticate API requests.
-    # 
-    # **Do not share or include your secret API keys on client side code.** Your API keys carry significant privileges. Please ensure to keep them 100% secure and be sure to not share your secret API keys in areas that are publicly accessible like GitHub.
-    # 
-    # Learn how to set the Authorization header inside Postman https://learning.postman.com/docs/postman/sending-api-requests/authorization/#api-key
-    # 
-    # Go to Unify to grab your API KEY https://app.apideck.com/unify/api-keys
-    @display {label: "", kind: "password"}
-    string authorization;
-    # The ID of your Unify application
-    @display {label: "", kind: "password"}
-    string xApideckAppId;
-|};
-
 # Provides a set of configurations for controlling the behaviours when communicating with a remote HTTP endpoint.
 @display {label: "Connection Config"}
 public type ConnectionConfig record {|
+    # Configurations related to client authentication
+    http:BearerTokenConfig auth;
     # The HTTP version understood by the client
     http:HttpVersion httpVersion = http:HTTP_2_0;
     # Configurations related to HTTP/1.x protocol
